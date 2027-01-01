@@ -197,6 +197,7 @@ constdef Hints : ZString
 	RETURN_KEY_HIDES_IME                    = "SDL_RETURN_KEY_HIDES_IME",
 	ROG_GAMEPAD_MICE                        = "SDL_ROG_GAMEPAD_MICE",
 	ROG_GAMEPAD_MICE_EXCLUDED               = "SDL_ROG_GAMEPAD_MICE_EXCLUDED",
+	PS2_GS_COLOR_DEPTH                      = "SDL_PS2_GS_COLOR_DEPTH",
 	PS2_GS_WIDTH                            = "SDL_PS2_GS_WIDTH",
 	PS2_GS_HEIGHT                           = "SDL_PS2_GS_HEIGHT",
 	PS2_GS_PROGRESSIVE                      = "SDL_PS2_GS_PROGRESSIVE",

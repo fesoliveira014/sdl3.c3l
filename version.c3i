@@ -3,8 +3,8 @@ module sdl;
 
 // Constants
 const MAJOR_VERSION = 3;
-const MINOR_VERSION = 5;
-const MICRO_VERSION = 0;
+const MINOR_VERSION = 4;
+const MICRO_VERSION = 22;
 
 
 // Macros

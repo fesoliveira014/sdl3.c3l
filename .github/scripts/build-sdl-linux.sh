@@ -3,7 +3,7 @@
 # Needs the X11, Wayland and ALSA development packages (see the workflows).
 set -euo pipefail
 
-SDL_TAG="${SDL_TAG:-release-3.4.16}"
+SDL_TAG="${SDL_TAG:-release-3.4.22}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 work="${SDL_WORK:-$root/sdl-build}"
 

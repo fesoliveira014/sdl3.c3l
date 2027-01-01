@@ -168,6 +168,5 @@ extern fn bool set_joystick_virtual_ball(Joystick* joystick, int ball, short xre
 extern fn bool set_joystick_virtual_button(Joystick* joystick, int button, bool down) @cname("SDL_SetJoystickVirtualButton");
 extern fn bool set_joystick_virtual_hat(Joystick* joystick, int hat, char value) @cname("SDL_SetJoystickVirtualHat");
 extern fn bool set_joystick_virtual_touchpad(Joystick* joystick, int touchpad, int finger, bool down, float x, float y, float pressure) @cname("SDL_SetJoystickVirtualTouchpad");
-extern fn bool try_lock_joysticks() @cname("SDL_TryLockJoysticks");
 extern fn void unlock_joysticks() @cname("SDL_UnlockJoysticks");
 extern fn void update_joysticks() @cname("SDL_UpdateJoysticks");

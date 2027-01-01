@@ -6,7 +6,6 @@ typedef Tray = void;
 typedef TrayEntry = void;
 typedef TrayMenu = void;
 alias TrayCallback = fn void(void* userdata, TrayEntry* entry);
-alias TrayClickCallback = fn bool(void* userdata, Tray* tray);
 
 
 // Bitstructs
@@ -25,7 +24,6 @@ extern fn void click_tray_entry(TrayEntry* entry) @cname("SDL_ClickTrayEntry");
 extern fn Tray* create_tray(Surface* icon, char* tooltip) @cname("SDL_CreateTray");
 extern fn TrayMenu* create_tray_menu(Tray* tray) @cname("SDL_CreateTrayMenu");
 extern fn TrayMenu* create_tray_submenu(TrayEntry* entry) @cname("SDL_CreateTraySubmenu");
-extern fn Tray* create_tray_with_properties(PropertiesID props) @cname("SDL_CreateTrayWithProperties");
 extern fn void destroy_tray(Tray* tray) @cname("SDL_DestroyTray");
 extern fn TrayEntry** get_tray_entries(TrayMenu* menu, int* count) @cname("SDL_GetTrayEntries");
 extern fn bool get_tray_entry_checked(TrayEntry* entry) @cname("SDL_GetTrayEntryChecked");

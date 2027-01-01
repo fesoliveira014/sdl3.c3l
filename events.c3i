@@ -405,8 +405,7 @@ struct MouseWheelEvent
 	int integer_y;      /**< The amount scrolled vertically, accumulated to whole scroll "ticks" (added in 3.2.12) */
 }
 
-struct PenAxisEvent
-{
+struct PenAxisEvent {
 	/**< SDL_EVENT_PEN_AXIS */
 	EventType type;
 
@@ -420,10 +419,10 @@ struct PenAxisEvent
 	float y;            /**< Y coordinate, relative to window */
 	PenAxis axis;       /**< Axis that has changed */
 	float value;        /**< New value of axis */
+	PenDeviceType device_type;
 }
 
-struct PenButtonEvent
-{
+struct PenButtonEvent {
 	/**< SDL_EVENT_PEN_BUTTON_DOWN,
 	  or SDL_EVENT_PEN_BUTTON_UP */
 	EventType type;
@@ -438,10 +437,10 @@ struct PenButtonEvent
 	float y;            /**< Y coordinate, relative to window */
 	char button;        /**< The pen button index (first button is 1). */
 	bool down;          /**< true if the button is pressed */
+	PenDeviceType device_type;
 }
 
-struct PenMotionEvent
-{
+struct PenMotionEvent {
 	/**< SDL_EVENT_PEN_MOTION */
 	EventType type;
 
@@ -453,10 +452,10 @@ struct PenMotionEvent
 	PenInputFlags pen_state; /**< Complete pen input state at time of event */
 	float x;            /**< X coordinate, relative to window */
 	float y;            /**< Y coordinate, relative to window */
+	PenDeviceType device_type;
 }
 
-struct PenProximityEvent
-{
+struct PenProximityEvent {
 	/**< SDL_EVENT_PEN_PROXIMITY_IN,
 	  or SDL_EVENT_PEN_PROXIMITY_OUT */
 	EventType type;
@@ -466,10 +465,11 @@ struct PenProximityEvent
 
 	WindowID window_id; /**< The window with pen focus, if any */
 	PenID which;       /**< The pen instance id */
+	PenInputFlags pen_state;
+	PenDeviceType device_type;
 }
 
-struct PenTouchEvent
-{
+struct PenTouchEvent {
 	EventType type;     /**< SDL_EVENT_PEN_DOWN or SDL_EVENT_PEN_UP */
 
 	uint reserved;
@@ -482,6 +482,7 @@ struct PenTouchEvent
 	float y;                /**< Y coordinate, relative to window */
 	bool eraser;        /**< true if eraser end is used (not all pens support this). */
 	bool down;          /**< true if the pen is touching or false if the pen is lifted off */
+	PenDeviceType device_type;
 }
 
 struct PinchFingerEvent
