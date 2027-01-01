@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  SDL_TAG: release-3.4.16
+  SDL_TAG: release-3.4.22
 
 jobs:
   build-linux:
@@ -126,9 +126,12 @@ jobs:
           module app;
           import sdl;
           import std::io;
-          fn int main()
-          {
-              io::printfn("SDL %d", sdl::get_version());
+          fn int main() {
+              int version = sdl::get_version();
+              io::printfn("SDL %d", version);
+              if (version != sdl::version()) return 1;
+              sdl::AudioSpec spec = { .format = sdl::AudioFormat.F32LE, .channels = 2 };
+              if (sdl::audio_framesize(spec) != 8) return 1;
               return 0;
           }
           C3

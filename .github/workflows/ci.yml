@@ -19,7 +19,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: sdl3.c3l/sdl-build
-          key: sdl3-static-release-3.4.16-linux-x64-ubuntu2204-${{ hashFiles('sdl3.c3l/.github/scripts/build-sdl-linux.sh') }}
+          key: sdl3-static-release-3.4.22-linux-x64-ubuntu2204-${{ hashFiles('sdl3.c3l/.github/scripts/build-sdl-linux.sh') }}
       - name: build static SDL3
         run: bash sdl3.c3l/.github/scripts/build-sdl-linux.sh
       - name: install c3c 0.8.6
@@ -42,6 +42,24 @@ jobs:
           cat > main.c3 <<'C3'
           module smoke;
           import sdl;
+          $assert sdl::MAJOR_VERSION == 3 && sdl::MINOR_VERSION == 4 && sdl::MICRO_VERSION == 22;
+          $assert sdl::GamepadType.STEAM.ordinal == 12;
+          $assert (int)sdl::Scancode.FRONT == 165;
+          $assert (uint)sdl::Keycode.KEY_FRONT == 0x400000a5;
+          $assert sdl::Event::size == 128;
+          $assert $reflect(sdl::PenProximityEvent.pen_state).offset == 24;
+          $assert sdl::PenAxisEvent::size == 48;
+          $assert $reflect(sdl::PenAxisEvent.device_type).offset == 44;
+          $assert sdl::PenButtonEvent::size == 48;
+          $assert $reflect(sdl::PenButtonEvent.device_type).offset == 40;
+          $assert sdl::PenMotionEvent::size == 40;
+          $assert $reflect(sdl::PenMotionEvent.device_type).offset == 36;
+          $assert sdl::PenProximityEvent::size == 32;
+          $assert $reflect(sdl::PenProximityEvent.device_type).offset == 28;
+          $assert sdl::PenTouchEvent::size == 48;
+          $assert $reflect(sdl::PenTouchEvent.device_type).offset == 40;
+
+          fn uint frame_size(sdl::AudioSpec spec) => sdl::audio_framesize(spec);
           $assert sdl::Keymod::size == 2;
           $assert $reflect(sdl::KeyboardEvent.down).offset == 36;
           $assert $reflect(sdl::KeyboardEvent.repeat).offset == 37;
